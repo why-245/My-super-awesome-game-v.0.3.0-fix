@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://on0fxcidomll"]
+
+[ext_resource type="Script" uid="uid://5ufn01jqdf4" path="res://Entities/Objects/Weapons/Revolver/gun.gd" id="1_kkcwe"]
+[ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="2_37hlq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_20wva"]
+render_priority = 0
+shader = ExtResource("2_37hlq")
+shader_parameter/vertex_wobble = 1.0
+shader_parameter/affine_mapping = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jp0yl"]
+material = SubResource("ShaderMaterial_20wva")
+size = Vector3(0.25576782, 0.27468872, 0.6833496)
+
+[node name="Node3D" type="Node3D" unique_id=829829562]
+script = ExtResource("1_kkcwe")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=220687092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2937572, -0.5185318)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1639881279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0040893555, 0.25926977, 0.04117611)
+mesh = SubResource("BoxMesh_jp0yl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=105666158]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.008763999, 0.05700165, 0.5038876)
+mesh = SubResource("BoxMesh_jp0yl")
