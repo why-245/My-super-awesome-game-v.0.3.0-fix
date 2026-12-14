@@ -1,0 +1,65 @@
+extends CharacterBody3D
+
+@export_group("Combat Settings")
+@export var aim_ray : AimingRay
+
+@export var inventory_data : InventoryData
+
+var  SPEED = 5.0
+var  sprint_speed = 10.00
+var current_speed = SPEED
+var rotation_speed = 10
+
+var target
+var target_position
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	if input_dir != Vector2(0,0):
+			%Body.rotation.y = lerp_angle(%Body.rotation.y, atan2(-direction.x, -direction.z), delta * rotation_speed)
+	
+	if direction:
+		velocity.x = direction.x * current_speed
+		velocity.z = direction.z * current_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.z = move_toward(velocity.z, 0, current_speed)
+	
+	move_and_slide()
+	
+	if Input.is_action_pressed("aim"):
+		target = aim_ray.find_closest_enemy()
+		if target != null:
+			target_position = Vector3(target.global_position.x, self.global_position.y, target.global_position.z)
+			var player_pos = self.get_global_position()
+			print(player_pos)
+			if  player_pos - target_position < Vector3.ZERO:
+				auto_aim()
+			else:
+				look_at_mouse()
+		else:
+			look_at_mouse()
+	
+	if Input.is_action_pressed("sprint"):
+		current_speed = sprint_speed
+	else:
+		current_speed = SPEED
+
+func look_at_mouse():
+	var plane_mouse = Plane(Vector3(0,1,0 ), position.y)
+	var ray_length = 1000
+	var mouse_position = get_viewport().get_mouse_position()
+	var from = %Camera3D.project_ray_origin(mouse_position)
+	var to = from + %Camera3D.project_ray_normal(mouse_position) * ray_length
+	var mouse_position_on_screen = plane_mouse.intersects_ray(from, to)
+	
+	%Body.look_at(mouse_position_on_screen, Vector3.UP, 0)
+	%Body.rotation.x = 0
+
+func auto_aim():
+	target_position = Vector3(target.global_position.x, self.global_position.y, target.global_position.z)
+	%Body.look_at(target_position)
+	%Body.rotation.x = 0

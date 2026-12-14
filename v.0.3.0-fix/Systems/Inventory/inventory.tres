@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="InventoryData" format=3 uid="uid://brfku2wsae6dc"]
+
+[ext_resource type="Script" uid="uid://0hsa6kjvd5i6" path="res://Systems/Inventory/inventory_data.gd" id="1_82goe"]
+[ext_resource type="Script" uid="uid://bwogat4tpt8fd" path="res://Systems/Inventory/slot_data.gd" id="2_1yo4c"]
+[ext_resource type="Texture2D" uid="uid://vgv0fed2fvfs" path="res://missing_textures.1-1785952419.png" id="3_ubpcl"]
+[ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="4_w4t2m"]
+
+[sub_resource type="Resource" id="Resource_yuxgt"]
+script = ExtResource("4_w4t2m")
+stackable = true
+icon = ExtResource("3_ubpcl")
+metadata/_custom_type_script = "uid://bq5oou3a1atok"
+
+[sub_resource type="Resource" id="Resource_xt025"]
+script = ExtResource("2_1yo4c")
+item_data = SubResource("Resource_yuxgt")
+quantity = 12
+metadata/_custom_type_script = "uid://bwogat4tpt8fd"
+
+[resource]
+script = ExtResource("1_82goe")
+slot_datas = Array[ExtResource("2_1yo4c")]([SubResource("Resource_xt025"), null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://0hsa6kjvd5i6"
