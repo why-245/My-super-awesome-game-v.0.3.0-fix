@@ -40,6 +40,7 @@
 <ul>
 	<li>(UNFINISHED)Started work on a combat system with a auto aim / target lock function, that works now (a null check prevented it from working)</li>
 	<li>Re added The gun which was gone for some reason</li>
+	<li>fixed the inventory so inventory slots appear</li>
 	<li>Changed the order of the inventory so the first item is on the first slot(The Inventory is still entirely broken/unfinished for this release however it is able to display the amount of the items)</li>
 	
 </ul>
