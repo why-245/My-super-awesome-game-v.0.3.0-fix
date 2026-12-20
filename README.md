@@ -34,11 +34,12 @@
 	<li>(UNFINISHED) Work on the inventory to make it resourced based</li>
 	<li>Added 2 shaders one for objects and another for the camera</li>
 	<li>Player turns towards the direction they are moving and only looks at the mouse when you are aiming</li>
+	<li>(UNFINISHED)Started work on a combat system with a auto aim / target lock function</li>
 </ul>
 
 <p>v.0.3.0-fix</p>
 <ul>
-	<li>(UNFINISHED)Started work on a combat system with a auto aim / target lock function, that works now (a null check prevented it from working)</li>
+	<li>Auto aim works now (a null check prevented it from working)</li>
 	<li>Re added The gun which was gone for some reason</li>
 	<li>fixed the inventory so inventory slots appear</li>
 	<li>Changed the order of the inventory so the first item is on the first slot(The Inventory is still entirely broken/unfinished for this release however it is able to display the amount of the items)</li>
